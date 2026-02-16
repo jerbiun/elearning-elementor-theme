@@ -351,3 +351,457 @@ foreach ($inc_files as $file) {
         require_once $file_path;
     }
 }
+
+// ============================================================================
+// THEME ACTIVATION - CREATE HOME PAGE WITH WIDGETS
+// ============================================================================
+
+/**
+ * Run on theme activation - Create home page with Elementor widgets
+ */
+function elearning_theme_activation() {
+    // Check if we already created the home page
+    $home_page = get_page_by_path('home');
+    
+    if (!$home_page) {
+        // Create the home page with Elementor content
+        $home_page_id = elearning_create_home_page();
+        
+        if ($home_page_id) {
+            // Set as front page
+            update_option('show_on_front', 'page');
+            update_option('page_on_front', $home_page_id);
+            
+            // Create sample courses
+            elearning_create_sample_courses();
+            
+            // Set a flag that we've done the setup
+            update_option('elearning_theme_activated', true);
+        }
+    }
+}
+add_action('after_switch_theme', 'elearning_theme_activation');
+
+/**
+ * Create the home page with Elementor widgets
+ */
+function elearning_create_home_page() {
+    // Generate unique IDs for elements
+    $ids = [
+        'section1' => elearning_generate_elementor_id(),
+        'section2' => elearning_generate_elementor_id(),
+        'section3' => elearning_generate_elementor_id(),
+        'section4' => elearning_generate_elementor_id(),
+        'section5' => elearning_generate_elementor_id(),
+        'section6' => elearning_generate_elementor_id(),
+        'section7' => elearning_generate_elementor_id(),
+    ];
+    
+    // Build Elementor content
+    $elementor_content = [
+        [
+            'id' => $ids['section1'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'full_width',
+                'content_width' => ['unit' => 'px', 'size' => ''],
+                'height' => 'min-height',
+                'custom_height' => ['unit' => 'px', 'size' => 600],
+                'structure' => '10',
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_hero',
+                            'settings' => [
+                                'title' => 'Best Online Courses for Your Learning',
+                                'subtitle' => 'Learn from the best instructors around the world. Start your learning journey today with our comprehensive courses.',
+                                'show_search' => 'yes',
+                                'search_placeholder' => 'Search for courses...',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section2'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 1200],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_categories',
+                            'settings' => [
+                                'section_title' => 'Browse Categories',
+                                'section_subtitle' => 'Explore our wide range of course categories',
+                                'columns' => '4',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section3'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 1200],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_courses',
+                            'settings' => [
+                                'section_title' => 'Featured Courses',
+                                'section_subtitle' => 'Explore our most popular courses',
+                                'source' => 'custom',
+                                'columns' => '3',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section4'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 1200],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_features',
+                            'settings' => [
+                                'section_title' => 'Why Choose Us',
+                                'section_subtitle' => 'We provide the best learning experience',
+                                'columns' => '2',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section5'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 1200],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_stats',
+                            'settings' => [],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section6'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 1200],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_testimonials',
+                            'settings' => [
+                                'section_title' => 'What Our Students Say',
+                                'section_subtitle' => 'Read testimonials from our satisfied students',
+                                'columns' => '3',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'id' => $ids['section7'],
+            'elType' => 'section',
+            'settings' => [
+                'layout' => 'boxed',
+                'content_width' => ['unit' => 'px', 'size' => 600],
+                'structure' => '10',
+                'padding' => [
+                    'unit' => 'px',
+                    'top' => '80',
+                    'right' => '0',
+                    'bottom' => '80',
+                    'left' => '0',
+                ],
+            ],
+            'elements' => [
+                [
+                    'id' => elearning_generate_elementor_id(),
+                    'elType' => 'column',
+                    'settings' => ['_column_size' => 100],
+                    'elements' => [
+                        [
+                            'id' => elearning_generate_elementor_id(),
+                            'elType' => 'widget',
+                            'widgetType' => 'elearning_newsletter',
+                            'settings' => [
+                                'section_title' => 'Subscribe to Our Newsletter',
+                                'section_subtitle' => 'Get the latest updates on new courses and special offers directly in your inbox.',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ];
+    
+    // Create the page
+    $page_data = [
+        'post_title'    => 'Home',
+        'post_name'     => 'home',
+        'post_status'   => 'publish',
+        'post_type'     => 'page',
+        'post_content'  => '',
+    ];
+    
+    $page_id = wp_insert_post($page_data);
+    
+    if (!is_wp_error($page_id)) {
+        // Save Elementor data
+        update_post_meta($page_id, '_elementor_edit_mode', 'builder');
+        update_post_meta($page_id, '_elementor_template_type', 'wp-page');
+        update_post_meta($page_id, '_elementor_version', '3.0.0');
+        update_post_meta($page_id, '_elementor_data', wp_json_encode($elementor_content));
+        
+        // Set page template
+        update_post_meta($page_id, '_wp_page_template', 'elementor_canvas');
+        
+        return $page_id;
+    }
+    
+    return false;
+}
+
+/**
+ * Generate unique Elementor ID
+ */
+function elearning_generate_elementor_id() {
+    return substr(md5(uniqid(rand(), true)), 0, 8);
+}
+
+/**
+ * Create sample courses for demo
+ */
+function elearning_create_sample_courses() {
+    $courses = [
+        [
+            'title' => 'Complete Web Development Bootcamp',
+            'content' => 'Learn HTML, CSS, JavaScript, Node, React, MongoDB and more in this comprehensive course.',
+            'price' => '49.99',
+            'sale_price' => '29.99',
+            'rating' => '4.8',
+            'students' => '2500',
+            'lessons' => '45',
+            'duration' => '32 hours',
+            'category' => 'Web Development',
+        ],
+        [
+            'title' => 'Data Science & Machine Learning with Python',
+            'content' => 'Master data analysis, visualization, and machine learning algorithms.',
+            'price' => '79.99',
+            'sale_price' => '',
+            'rating' => '4.7',
+            'students' => '1800',
+            'lessons' => '60',
+            'duration' => '45 hours',
+            'category' => 'Data Science',
+        ],
+        [
+            'title' => 'UI/UX Design Masterclass',
+            'content' => 'Learn to design beautiful user interfaces and create amazing user experiences.',
+            'price' => '59.99',
+            'sale_price' => '39.99',
+            'rating' => '4.9',
+            'students' => '2100',
+            'lessons' => '38',
+            'duration' => '28 hours',
+            'category' => 'Design',
+        ],
+        [
+            'title' => 'Digital Marketing Complete Guide',
+            'content' => 'Master SEO, social media marketing, email marketing, and paid advertising.',
+            'price' => '39.99',
+            'sale_price' => '',
+            'rating' => '4.6',
+            'students' => '3200',
+            'lessons' => '52',
+            'duration' => '35 hours',
+            'category' => 'Marketing',
+        ],
+        [
+            'title' => 'iOS App Development with Swift',
+            'content' => 'Build iOS apps from scratch using Swift and SwiftUI.',
+            'price' => '69.99',
+            'sale_price' => '49.99',
+            'rating' => '4.7',
+            'students' => '1500',
+            'lessons' => '42',
+            'duration' => '38 hours',
+            'category' => 'Mobile Development',
+        ],
+        [
+            'title' => 'Python for Beginners',
+            'content' => 'Start your programming journey with Python - the most popular programming language.',
+            'price' => '29.99',
+            'sale_price' => '',
+            'rating' => '4.8',
+            'students' => '4500',
+            'lessons' => '35',
+            'duration' => '20 hours',
+            'category' => 'Programming',
+        ],
+    ];
+    
+    // Create categories first
+    $categories = ['Web Development', 'Data Science', 'Design', 'Marketing', 'Mobile Development', 'Programming'];
+    
+    foreach ($categories as $cat_name) {
+        if (!term_exists($cat_name, 'course_category')) {
+            wp_insert_term($cat_name, 'course_category');
+        }
+    }
+    
+    // Create courses
+    foreach ($courses as $course) {
+        $existing = get_page_by_title($course['title'], OBJECT, 'courses');
+        
+        if (!$existing) {
+            $post_id = wp_insert_post([
+                'post_title'   => $course['title'],
+                'post_content' => $course['content'],
+                'post_status'  => 'publish',
+                'post_type'    => 'courses',
+            ]);
+            
+            if (!is_wp_error($post_id)) {
+                // Add meta fields
+                update_post_meta($post_id, '_course_price', $course['price']);
+                update_post_meta($post_id, '_course_sale_price', $course['sale_price']);
+                update_post_meta($post_id, '_course_rating', $course['rating']);
+                update_post_meta($post_id, '_course_students', $course['students']);
+                update_post_meta($post_id, '_course_lessons', $course['lessons']);
+                update_post_meta($post_id, '_course_duration', $course['duration']);
+                
+                // Assign category
+                $term = get_term_by('name', $course['category'], 'course_category');
+                if ($term) {
+                    wp_set_post_terms($post_id, [$term->term_id], 'course_category');
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Admin notice for theme activation
+ */
+function elearning_activation_notice() {
+    if (get_option('elearning_theme_activated')) {
+        ?>
+        <div class="notice notice-success is-dismissible">
+            <p>
+                <strong><?php _e('eLearning Theme Activated!', 'elearning-elementor-child'); ?></strong><br>
+                <?php _e('A home page has been created with all widgets pre-configured. Edit it with Elementor to customize.', 'elearning-elementor-child'); ?>
+                <a href="<?php echo admin_url('post.php?post=' . get_option('page_on_front') . '&action=elementor'); ?>" class="button button-primary" style="margin-left: 10px;">
+                    <?php _e('Edit Home Page', 'elearning-elementor-child'); ?>
+                </a>
+            </p>
+        </div>
+        <?php
+        delete_option('elearning_theme_activated');
+    }
+}
+add_action('admin_notices', 'elearning_activation_notice');
