@@ -1,0 +1,824 @@
+/*
+Theme Name: eLearning Elementor Child
+Theme URI: https://yourwebsite.com/elearning-child
+Description: eLearning WordPress theme based on Hello Elementor - Convert your eLearning HTML template to a fully Elementor-compatible WordPress theme with custom widgets for every section.
+Author: Your Name
+Author URI: https://yourwebsite.com
+Template: hello-elementor
+Version: 1.0.0
+Text Domain: elearning-elementor-child
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: education, elearning, elementor, block-patterns, one-column, custom-colors, custom-logo, custom-menu, featured-images, theme-options
+Requires at least: 6.0
+Requires PHP: 7.4
+*/
+
+/* ==========================================================================
+   eLearning Elementor Child Theme Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Variables / Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+    /* Primary Colors */
+    --elearning-primary: #4A90E2;
+    --elearning-primary-dark: #3A7BC8;
+    --elearning-primary-light: #6BA3E8;
+    
+    /* Secondary Colors */
+    --elearning-secondary: #FF6B6B;
+    --elearning-secondary-dark: #E85555;
+    
+    /* Accent Colors */
+    --elearning-accent: #48DBFB;
+    --elearning-success: #1DD1A1;
+    --elearning-warning: #FECA57;
+    --elearning-danger: #FF6B6B;
+    
+    /* Neutral Colors */
+    --elearning-dark: #2D3436;
+    --elearning-gray-900: #1A1A2E;
+    --elearning-gray-800: #2D3436;
+    --elearning-gray-700: #636E72;
+    --elearning-gray-600: #B2BEC3;
+    --elearning-gray-500: #DFE6E9;
+    --elearning-gray-400: #F1F3F4;
+    --elearning-light: #FFFFFF;
+    
+    /* Typography */
+    --elearning-font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --elearning-font-secondary: 'Roboto', sans-serif;
+    --elearning-font-size-base: 16px;
+    --elearning-line-height-base: 1.6;
+    
+    /* Spacing */
+    --elearning-spacing-xs: 0.25rem;
+    --elearning-spacing-sm: 0.5rem;
+    --elearning-spacing-md: 1rem;
+    --elearning-spacing-lg: 1.5rem;
+    --elearning-spacing-xl: 2rem;
+    --elearning-spacing-xxl: 3rem;
+    
+    /* Border Radius */
+    --elearning-radius-sm: 4px;
+    --elearning-radius-md: 8px;
+    --elearning-radius-lg: 12px;
+    --elearning-radius-xl: 20px;
+    --elearning-radius-full: 9999px;
+    
+    /* Shadows */
+    --elearning-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --elearning-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --elearning-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --elearning-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+    
+    /* Transitions */
+    --elearning-transition-fast: 150ms ease;
+    --elearning-transition-normal: 300ms ease;
+    --elearning-transition-slow: 500ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--elearning-font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--elearning-font-primary);
+    font-size: var(--elearning-font-size-base);
+    line-height: var(--elearning-line-height-base);
+    color: var(--elearning-gray-800);
+    background-color: var(--elearning-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.elearning-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.9) 0%, rgba(58, 123, 200, 0.85) 100%);
+    z-index: 1;
+}
+
+.elearning-hero .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--elearning-light);
+    margin-bottom: var(--elearning-spacing-lg);
+    line-height: 1.2;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--elearning-spacing-xl);
+    max-width: 600px;
+}
+
+.hero-search-form {
+    display: flex;
+    gap: var(--elearning-spacing-sm);
+    max-width: 500px;
+}
+
+.hero-search-form input[type="text"] {
+    flex: 1;
+    padding: var(--elearning-spacing-md) var(--elearning-spacing-lg);
+    border: none;
+    border-radius: var(--elearning-radius-full);
+    font-size: 1rem;
+    outline: none;
+}
+
+.hero-search-form button {
+    padding: var(--elearning-spacing-md) var(--elearning-spacing-xl);
+    background: var(--elearning-secondary);
+    color: var(--elearning-light);
+    border: none;
+    border-radius: var(--elearning-radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--elearning-transition-fast);
+}
+
+.hero-search-form button:hover {
+    background: var(--elearning-secondary-dark);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--elearning-spacing-md);
+    margin-top: var(--elearning-spacing-xl);
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--elearning-spacing-md) var(--elearning-spacing-xl);
+    border-radius: var(--elearning-radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--elearning-transition-fast);
+}
+
+.hero-btn-primary {
+    background: var(--elearning-light);
+    color: var(--elearning-primary);
+}
+
+.hero-btn-primary:hover {
+    background: var(--elearning-gray-400);
+    transform: translateY(-2px);
+}
+
+.hero-btn-outline {
+    background: transparent;
+    color: var(--elearning-light);
+    border: 2px solid var(--elearning-light);
+}
+
+.hero-btn-outline:hover {
+    background: var(--elearning-light);
+    color: var(--elearning-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Categories Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-categories {
+    padding: var(--elearning-spacing-xxl) 0;
+    background: var(--elearning-gray-400);
+}
+
+.elearning-categories .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--elearning-gray-900);
+    text-align: center;
+    margin-bottom: var(--elearning-spacing-sm);
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--elearning-gray-700);
+    text-align: center;
+    margin-bottom: var(--elearning-spacing-xxl);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--elearning-spacing-lg);
+}
+
+.category-card {
+    background: var(--elearning-light);
+    padding: var(--elearning-spacing-xl);
+    border-radius: var(--elearning-radius-lg);
+    text-align: center;
+    box-shadow: var(--elearning-shadow-md);
+    transition: all var(--elearning-transition-normal);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--elearning-shadow-xl);
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--elearning-spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--elearning-primary-light);
+    border-radius: var(--elearning-radius-full);
+    color: var(--elearning-primary);
+    font-size: 1.5rem;
+}
+
+.category-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--elearning-gray-900);
+    margin-bottom: var(--elearning-spacing-xs);
+}
+
+.category-count {
+    font-size: 0.875rem;
+    color: var(--elearning-gray-700);
+}
+
+/* --------------------------------------------------------------------------
+   Courses Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-courses {
+    padding: var(--elearning-spacing-xxl) 0;
+}
+
+.elearning-courses .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--elearning-spacing-lg);
+}
+
+.course-card {
+    background: var(--elearning-light);
+    border-radius: var(--elearning-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--elearning-shadow-md);
+    transition: all var(--elearning-transition-normal);
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--elearning-shadow-xl);
+}
+
+.course-thumbnail {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.course-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--elearning-transition-slow);
+}
+
+.course-card:hover .course-thumbnail img {
+    transform: scale(1.05);
+}
+
+.course-badge {
+    position: absolute;
+    top: var(--elearning-spacing-md);
+    left: var(--elearning-spacing-md);
+    padding: var(--elearning-spacing-xs) var(--elearning-spacing-sm);
+    background: var(--elearning-secondary);
+    color: var(--elearning-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--elearning-radius-sm);
+}
+
+.course-content {
+    padding: var(--elearning-spacing-lg);
+}
+
+.course-category {
+    font-size: 0.75rem;
+    color: var(--elearning-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--elearning-spacing-xs);
+}
+
+.course-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--elearning-gray-900);
+    margin-bottom: var(--elearning-spacing-sm);
+    line-height: 1.4;
+}
+
+.course-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.course-title a:hover {
+    color: var(--elearning-primary);
+}
+
+.course-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--elearning-spacing-md);
+    margin-bottom: var(--elearning-spacing-md);
+    font-size: 0.875rem;
+    color: var(--elearning-gray-700);
+}
+
+.course-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--elearning-spacing-xs);
+}
+
+.course-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--elearning-spacing-xs);
+}
+
+.course-rating .stars {
+    color: var(--elearning-warning);
+}
+
+.course-rating .rating-value {
+    font-weight: 600;
+    color: var(--elearning-gray-900);
+}
+
+.course-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--elearning-spacing-md);
+    border-top: 1px solid var(--elearning-gray-500);
+}
+
+.course-instructor {
+    display: flex;
+    align-items: center;
+    gap: var(--elearning-spacing-sm);
+}
+
+.course-instructor img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--elearning-radius-full);
+    object-fit: cover;
+}
+
+.course-instructor-name {
+    font-size: 0.875rem;
+    color: var(--elearning-gray-700);
+}
+
+.course-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--elearning-primary);
+}
+
+.course-price del {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--elearning-gray-700);
+    margin-right: var(--elearning-spacing-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Testimonials Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-testimonials {
+    padding: var(--elearning-spacing-xxl) 0;
+    background: linear-gradient(135deg, var(--elearning-primary) 0%, var(--elearning-primary-dark) 100%);
+}
+
+.elearning-testimonials .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.elearning-testimonials .section-title,
+.elearning-testimonials .section-subtitle {
+    color: var(--elearning-light);
+}
+
+.testimonials-slider {
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-item {
+    background: var(--elearning-light);
+    padding: var(--elearning-spacing-xl);
+    border-radius: var(--elearning-radius-lg);
+    text-align: center;
+}
+
+.testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--elearning-radius-full);
+    object-fit: cover;
+    margin: 0 auto var(--elearning-spacing-md);
+    border: 3px solid var(--elearning-primary);
+}
+
+.testimonial-content {
+    font-size: 1rem;
+    color: var(--elearning-gray-800);
+    line-height: 1.8;
+    margin-bottom: var(--elearning-spacing-lg);
+    font-style: italic;
+}
+
+.testimonial-author {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--elearning-gray-900);
+}
+
+.testimonial-role {
+    font-size: 0.875rem;
+    color: var(--elearning-gray-700);
+}
+
+/* --------------------------------------------------------------------------
+   Statistics Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-stats {
+    padding: var(--elearning-spacing-xxl) 0;
+    background: var(--elearning-gray-900);
+}
+
+.elearning-stats .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--elearning-spacing-xl);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--elearning-spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(74, 144, 226, 0.2);
+    border-radius: var(--elearning-radius-full);
+    color: var(--elearning-primary-light);
+    font-size: 1.5rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--elearning-light);
+    margin-bottom: var(--elearning-spacing-xs);
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--elearning-gray-600);
+}
+
+/* --------------------------------------------------------------------------
+   Newsletter Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-newsletter {
+    padding: var(--elearning-spacing-xxl) 0;
+    background: var(--elearning-gray-400);
+}
+
+.elearning-newsletter .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+    text-align: center;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: var(--elearning-spacing-sm);
+    margin-top: var(--elearning-spacing-lg);
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    padding: var(--elearning-spacing-md) var(--elearning-spacing-lg);
+    border: 2px solid var(--elearning-gray-500);
+    border-radius: var(--elearning-radius-full);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color var(--elearning-transition-fast);
+}
+
+.newsletter-form input[type="email"]:focus {
+    border-color: var(--elearning-primary);
+}
+
+.newsletter-form button {
+    padding: var(--elearning-spacing-md) var(--elearning-spacing-xl);
+    background: var(--elearning-primary);
+    color: var(--elearning-light);
+    border: none;
+    border-radius: var(--elearning-radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--elearning-transition-fast);
+}
+
+.newsletter-form button:hover {
+    background: var(--elearning-primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Features Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-features {
+    padding: var(--elearning-spacing-xxl) 0;
+}
+
+.elearning-features .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--elearning-spacing-xl);
+}
+
+.feature-item {
+    display: flex;
+    gap: var(--elearning-spacing-md);
+}
+
+.feature-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--elearning-primary-light);
+    border-radius: var(--elearning-radius-md);
+    color: var(--elearning-primary);
+    font-size: 1.25rem;
+}
+
+.feature-content h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--elearning-gray-900);
+    margin-bottom: var(--elearning-spacing-xs);
+}
+
+.feature-content p {
+    font-size: 0.875rem;
+    color: var(--elearning-gray-700);
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Footer Section Styles
+   -------------------------------------------------------------------------- */
+.elearning-footer {
+    background: var(--elearning-gray-900);
+    color: var(--elearning-gray-600);
+    padding: var(--elearning-spacing-xxl) 0 var(--elearning-spacing-lg);
+}
+
+.elearning-footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--elearning-spacing-lg);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--elearning-spacing-xl);
+    margin-bottom: var(--elearning-spacing-xxl);
+}
+
+.footer-widget h5 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--elearning-light);
+    margin-bottom: var(--elearning-spacing-lg);
+}
+
+.footer-widget p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.footer-widget ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-widget ul li {
+    margin-bottom: var(--elearning-spacing-sm);
+}
+
+.footer-widget ul li a {
+    color: var(--elearning-gray-600);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color var(--elearning-transition-fast);
+}
+
+.footer-widget ul li a:hover {
+    color: var(--elearning-light);
+}
+
+.footer-social {
+    display: flex;
+    gap: var(--elearning-spacing-sm);
+    margin-top: var(--elearning-spacing-md);
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--elearning-radius-full);
+    color: var(--elearning-gray-600);
+    transition: all var(--elearning-transition-fast);
+}
+
+.footer-social a:hover {
+    background: var(--elearning-primary);
+    color: var(--elearning-light);
+}
+
+.footer-bottom {
+    padding-top: var(--elearning-spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Styles
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .elearning-hero {
+        min-height: 500px;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .hero-search-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .courses-grid,
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

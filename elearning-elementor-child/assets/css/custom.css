@@ -1,0 +1,455 @@
+/**
+ * eLearning Elementor Child Theme - Custom Styles
+ * 
+ * @package eLearning_Elementor_Child
+ */
+
+/* ==========================================================================
+   Additional Custom Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Sticky Header Styles
+   -------------------------------------------------------------------------- */
+.site-header.sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.site-header.sticky-header .main-navigation {
+    padding: 10px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Course Card Hover Effects
+   -------------------------------------------------------------------------- */
+.course-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4A90E2, #48DBFB);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Button Styles
+   -------------------------------------------------------------------------- */
+.elearning-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.elearning-btn-primary {
+    background: #4A90E2;
+    color: #fff;
+}
+
+.elearning-btn-primary:hover {
+    background: #3A7BC8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+}
+
+.elearning-btn-outline {
+    background: transparent;
+    color: #4A90E2;
+    border: 2px solid #4A90E2;
+}
+
+.elearning-btn-outline:hover {
+    background: #4A90E2;
+    color: #fff;
+}
+
+.elearning-btn-secondary {
+    background: #FF6B6B;
+    color: #fff;
+}
+
+.elearning-btn-secondary:hover {
+    background: #E85555;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Rating Stars
+   -------------------------------------------------------------------------- */
+.rating-stars {
+    color: #FECA57;
+    font-size: 14px;
+}
+
+.rating-stars .empty {
+    color: #DFE6E9;
+}
+
+/* --------------------------------------------------------------------------
+   Loading States
+   -------------------------------------------------------------------------- */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #4A90E2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Category Card Variations
+   -------------------------------------------------------------------------- */
+.category-card.category-blue .category-icon {
+    background: rgba(74, 144, 226, 0.1);
+    color: #4A90E2;
+}
+
+.category-card.category-red .category-icon {
+    background: rgba(255, 107, 107, 0.1);
+    color: #FF6B6B;
+}
+
+.category-card.category-green .category-icon {
+    background: rgba(29, 209, 161, 0.1);
+    color: #1DD1A1;
+}
+
+.category-card.category-purple .category-icon {
+    background: rgba(155, 89, 182, 0.1);
+    color: #9B59B6;
+}
+
+.category-card.category-orange .category-icon {
+    background: rgba(254, 202, 87, 0.1);
+    color: #FECA57;
+}
+
+.category-card.category-cyan .category-icon {
+    background: rgba(72, 219, 251, 0.1);
+    color: #48DBFB;
+}
+
+/* --------------------------------------------------------------------------
+   Section Divider
+   -------------------------------------------------------------------------- */
+.section-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #4A90E2, #48DBFB);
+    margin: 0 auto 30px;
+    border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Badge Styles
+   -------------------------------------------------------------------------- */
+.elearning-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.elearning-badge-new {
+    background: #1DD1A1;
+    color: #fff;
+}
+
+.elearning-badge-sale {
+    background: #FF6B6B;
+    color: #fff;
+}
+
+.elearning-badge-featured {
+    background: #FECA57;
+    color: #2D3436;
+}
+
+.elearning-badge-popular {
+    background: #4A90E2;
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Price Styles
+   -------------------------------------------------------------------------- */
+.elearning-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.elearning-price .current {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4A90E2;
+}
+
+.elearning-price .original {
+    font-size: 14px;
+    color: #B2BEC3;
+    text-decoration: line-through;
+}
+
+.elearning-price .free {
+    color: #1DD1A1;
+}
+
+/* --------------------------------------------------------------------------
+   Form Styles
+   -------------------------------------------------------------------------- */
+.elearning-form-group {
+    margin-bottom: 20px;
+}
+
+.elearning-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2D3436;
+}
+
+.elearning-form-group input,
+.elearning-form-group textarea,
+.elearning-form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #DFE6E9;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.elearning-form-group input:focus,
+.elearning-form-group textarea:focus,
+.elearning-form-group select:focus {
+    border-color: #4A90E2;
+}
+
+.elearning-form-group input::placeholder,
+.elearning-form-group textarea::placeholder {
+    color: #B2BEC3;
+}
+
+/* --------------------------------------------------------------------------
+   Alert Messages
+   -------------------------------------------------------------------------- */
+.elearning-alert {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.elearning-alert-success {
+    background: rgba(29, 209, 161, 0.1);
+    border: 1px solid #1DD1A1;
+    color: #10B981;
+}
+
+.elearning-alert-error {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid #FF6B6B;
+    color: #EF4444;
+}
+
+.elearning-alert-warning {
+    background: rgba(254, 202, 87, 0.1);
+    border: 1px solid #FECA57;
+    color: #F59E0B;
+}
+
+.elearning-alert-info {
+    background: rgba(74, 144, 226, 0.1);
+    border: 1px solid #4A90E2;
+    color: #3B82F6;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.6s ease forwards;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Utilities
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Print Styles
+   -------------------------------------------------------------------------- */
+@media print {
+    .elearning-hero::before,
+    .elearning-stats,
+    .elearning-newsletter,
+    .footer-social,
+    .hero-buttons {
+        display: none !important;
+    }
+    
+    .elearning-hero {
+        min-height: auto !important;
+        padding: 40px 0 !important;
+        background: #f5f5f5 !important;
+    }
+    
+    .hero-title,
+    .hero-description {
+        color: #000 !important;
+    }
+}
